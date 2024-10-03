@@ -717,8 +717,8 @@
 
 ![image](https://github.com/user-attachments/assets/e5a178aa-3c87-4885-9097-944b3eaa6264)
 
+### cek unique values
 
-      #cek nilai unik
       unik = data.nunique()
       unik
 
@@ -740,55 +740,58 @@
 
  ### Cek tipe data
 
-
       data.dtypes
 
 ![image](https://github.com/user-attachments/assets/563ff0bf-27b3-4f72-9b1d-d413e82de053)
 
 ### filter berdasarkan Gender
 ```
-sns.countplot(data['Gender'])
-plt.title('Gender Distribution')
+# menghitung jumlah masing-masing kolom gender
+gender_counts = data['Gender'].value_counts()
+# membuat pie chart 
+plt.pie(gender_counts, labels=gender_counts.index, autopct='%1.1f%%')
+# menambahkan judul
+plt.title('Distribusi Gender')
+# menampilakn pie chart
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/ed8b6d72-9698-42ee-80fd-661ee90b1da9)
+
+### filter berdasarkan jumlah female student dalam bidang science
+``` 
+filtered_data = data[(data['Field_of_Study'] == 'Science') & (data['Gender'] == 'Female')]
+
+# mengatur ukuran  gambar
+plt.figure(figsize=(7, 6))
+# menghitung jumlah observasi pada sumbu x
+sns.countplot(x='Grade_Level', data=filtered_data, color='salmon')
+# menambahkan judul
+plt.title("Count of Female Students in Science by Grade Level")
+plt.xlabel("Grade Level")
+plt.ylabel("Count")
+plt.xticks(rotation=45)
 plt.show()
 ```
 
-![image](https://github.com/user-attachments/assets/8ad63497-bd4a-40a1-b387-c24005ec9f2a)
-
-
-
-      # Filter data for 'Field_of_Study' as 'Science' and 'Gender' as 'Female'
-      filtered_data = data[(data['Field_of_Study'] == 'Science') & (data['Gender'] == 'Female')]
-
-      # mengatur ukuran  gambar
-      plt.figure(figsize=(7, 6))
-      menghitung jumlah observasi pada sumbu x
-      sns.countplot(x='Grade_Level', data=filtered_data, color='salmon')
-      # menambahkan judul
-      plt.title("Count of Female Students in Science by Grade Level")
-      plt.xlabel("Grade Level")
-      plt.ylabel("Count")
-      plt.xticks(rotation=45)
-      plt.show()
-
 ![image](https://github.com/user-attachments/assets/2c75b6a2-73a4-4a2e-9c2c-234030c55057)
 
+### filter berdasarkan jumlah male student dalam bidang engineering
+```
+filtered_data2 = data[(data['Field_of_Study'] == 'Engineering') & (data['Gender'] == 'Male')]
 
-      # Filter data for 'Field_of_Study' as 'Engineering' and 'Gender' as 'Male'
-      filtered_data2 = data[(data['Field_of_Study'] == 'Engineering') & (data['Gender'] == 'Male')]
-
-      plt.figure(figsize=(7, 6))
-      sns.countplot(x='Grade_Level', data=filtered_data2, color='salmon')
-      plt.title("Count of Female Students in Engineering by Grade Level")
-      plt.xlabel("Grade Level")
-      plt.ylabel("Count")
-      plt.xticks(rotation=45)
-      plt.show()
+plt.figure(figsize=(7, 6))
+sns.countplot(x='Grade_Level', data=filtered_data2, color='salmon')
+plt.title("Count of Male Students in Engineering by Grade Level")
+plt.xlabel("Grade Level")
+plt.ylabel("Count")
+plt.xticks(rotation=45)
+plt.show()
+```
 
 ![image](https://github.com/user-attachments/assets/8085a230-8857-4cdd-940b-d0bf7198c60b)
 
+### box plot untuk deteksi outliers
 
-
-      # List of numeric columns to check for outliers
       numeric_columns = ['Age', 'Hours_of_VR_Usage_Per_Week', 'Perceived_Effectiveness_of_VR', 
                          'Engagement_Level', 'Impact_on_Creativity']
 
@@ -811,8 +814,8 @@ plt.show()
 ![image](https://github.com/user-attachments/assets/097c742b-1970-43c2-87b4-9158a89f7ef0)
 ![image](https://github.com/user-attachments/assets/ce815e39-52c1-4d03-97e4-5632764b8578)
 
+### membuat korelasi untuk kolom numerik
 
-      # Select the specified columns for correlation
       columns_for_correlation = ['Age', 'Perceived_Effectiveness_of_VR', 'Impact_on_Creativity', 
                                  'Engagement_Level', 'Hours_of_VR_Usage_Per_Week']
 
