@@ -9,7 +9,7 @@
        import matplotlib.pyplot as plt
        import seaborn as sns
 
-**Load Data**
+### Load Data
 
       data = pd.read_csv  pd.read_csv("C:\\Users\\IPSD\\Virtual_Reality_in_Education_Impact.csv")
       data
@@ -301,9 +301,9 @@
 <p>5000 rows × 20 columns</p>
 </div>
 
-**Basic Info**
+### Basic Info
+### Menampilkan 5 data teratas
 
-      # menampilkan 5 data terartas
       data.head()
 
 **Output**
@@ -453,7 +453,8 @@
 </table>
 </div>
 
-        #menampilkan 5 data terbawah
+### Menampilkan 5 data terbawah
+
         data.tail()
 
 **Output**
@@ -604,7 +605,8 @@
 </table>
 </div>
 
-       #menampilkan informasi data
+### Menampilkan informasi data
+
        data.info()
 
 **Output**
@@ -612,7 +614,8 @@
 ![Screenshot 2024-10-03 141314](https://github.com/user-attachments/assets/3f98a663-c747-4832-9eca-bcae755a1ad4)
 
 
-      #menampilkan statistika deskriptif
+### Menampilkan statistika deskriptif
+
       data.describe()
 
 **Output**
@@ -696,4 +699,131 @@
   </tbody>
 </table>
 </div>
+
+ ### Cek data duplikat
+
+     data.duplicated().sum()
+
+**Output**
+
+0
+
+### Cek missing value
+
+      null_values = data.isnull().sum()
+      null_values
+
+**Output**
+
+![image](https://github.com/user-attachments/assets/e5a178aa-3c87-4885-9097-944b3eaa6264)
+
+
+      #cek nilai unik
+      unik = data.nunique()
+      unik
+
+
+![image](https://github.com/user-attachments/assets/bbe514db-0452-4818-b2a2-f82616aa20ec)
+
+### Visualize nilai unik
+
+      #menghitung data unik
+      unique_counts = data.nunique()
+      #membuat bar plot
+      unique_counts.plot(kind='bar', figsize=(8,6), color='pink')
+      #memasukkan judul untuk bar plot
+      plt.title("unique values")
+      #menampilkan bar plot
+      plt.show()
+
+![image](https://github.com/user-attachments/assets/a2b37ab1-4f93-4739-baf6-16950591be16)
+
+ ### Cek tipe data
+
+
+      data.dtypes
+
+![image](https://github.com/user-attachments/assets/563ff0bf-27b3-4f72-9b1d-d413e82de053)
+
+### filter berdasarkan Gender
+```
+sns.countplot(data['Gender'])
+plt.title('Gender Distribution')
+plt.show()
+```
+
+![image](https://github.com/user-attachments/assets/8ad63497-bd4a-40a1-b387-c24005ec9f2a)
+
+
+
+      # Filter data for 'Field_of_Study' as 'Science' and 'Gender' as 'Female'
+      filtered_data = data[(data['Field_of_Study'] == 'Science') & (data['Gender'] == 'Female')]
+
+      # mengatur ukuran  gambar
+      plt.figure(figsize=(7, 6))
+      menghitung jumlah observasi pada sumbu x
+      sns.countplot(x='Grade_Level', data=filtered_data, color='salmon')
+      # menambahkan judul
+      plt.title("Count of Female Students in Science by Grade Level")
+      plt.xlabel("Grade Level")
+      plt.ylabel("Count")
+      plt.xticks(rotation=45)
+      plt.show()
+
+![image](https://github.com/user-attachments/assets/2c75b6a2-73a4-4a2e-9c2c-234030c55057)
+
+
+      # Filter data for 'Field_of_Study' as 'Engineering' and 'Gender' as 'Male'
+      filtered_data2 = data[(data['Field_of_Study'] == 'Engineering') & (data['Gender'] == 'Male')]
+
+      plt.figure(figsize=(7, 6))
+      sns.countplot(x='Grade_Level', data=filtered_data2, color='salmon')
+      plt.title("Count of Female Students in Engineering by Grade Level")
+      plt.xlabel("Grade Level")
+      plt.ylabel("Count")
+      plt.xticks(rotation=45)
+      plt.show()
+
+![image](https://github.com/user-attachments/assets/8085a230-8857-4cdd-940b-d0bf7198c60b)
+
+
+
+      # List of numeric columns to check for outliers
+      numeric_columns = ['Age', 'Hours_of_VR_Usage_Per_Week', 'Perceived_Effectiveness_of_VR', 
+                         'Engagement_Level', 'Impact_on_Creativity']
+
+      # Visualize outliers using box plots
+      plt.figure(figsize=(8, 6))
+      sns.boxplot(data=data[numeric_columns])
+      plt.title("Box Plot for Outlier Detection in Numeric Columns")
+      plt.xticks(rotation=25)
+      plt.show()
+
+      # Calculate the IQR for outlier detection
+      Q1 = data[numeric_columns].quantile(0.25)
+      Q3 = data[numeric_columns].quantile(0.75)
+      IQR = Q3 - Q1
+
+      # Detect outliers
+      outliers = ((data[numeric_columns] < (Q1 - 1.5 * IQR)) | (data[numeric_columns] > (Q3 + 1.5 * IQR))).sum()
+      outliers
+
+![image](https://github.com/user-attachments/assets/097c742b-1970-43c2-87b4-9158a89f7ef0)
+![image](https://github.com/user-attachments/assets/ce815e39-52c1-4d03-97e4-5632764b8578)
+
+
+      # Select the specified columns for correlation
+      columns_for_correlation = ['Age', 'Perceived_Effectiveness_of_VR', 'Impact_on_Creativity', 
+                                 'Engagement_Level', 'Hours_of_VR_Usage_Per_Week']
+
+      # Compute the correlation matrix
+      correlation_matrix = data[columns_for_correlation].corr()
+
+      # Plot the heatmap
+      plt.figure(figsize=(8, 6))
+      sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', linewidths=0.5)
+      plt.title("Correlation Matrix of Selected Columns")
+      plt.show()
+
+![image](https://github.com/user-attachments/assets/fa59c466-6ce8-4c71-86a3-a639156bcf05)
 
