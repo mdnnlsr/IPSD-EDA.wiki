@@ -791,29 +791,18 @@ plt.show()
 ![image](https://github.com/user-attachments/assets/8085a230-8857-4cdd-940b-d0bf7198c60b)
 
 ### box plot untuk deteksi outliers
+```
+# mengatur ukuran
+plt.figure(figsize=(15,8))
+# kolom yang dipilih
+sns.boxplot(data=data[['Age', 'Perceived_Effectiveness_of_VR', 'Impact_on_Creativity', 'Engagement_Level', 'Hours_of_VR_Usage_Per_Week']])
+# menambahkan judul
+plt.title("Box Plot of Numeric Columns")
+# menampilkan
+plt.show()
+```
 
-      numeric_columns = ['Age', 'Hours_of_VR_Usage_Per_Week', 'Perceived_Effectiveness_of_VR', 
-                         'Engagement_Level', 'Impact_on_Creativity']
-
-      # Visualize outliers using box plots
-      plt.figure(figsize=(8, 6))
-      sns.boxplot(data=data[numeric_columns])
-      plt.title("Box Plot for Outlier Detection in Numeric Columns")
-      plt.xticks(rotation=25)
-      plt.show()
-
-      # Calculate the IQR for outlier detection
-      Q1 = data[numeric_columns].quantile(0.25)
-      Q3 = data[numeric_columns].quantile(0.75)
-      IQR = Q3 - Q1
-
-      # Detect outliers
-      outliers = ((data[numeric_columns] < (Q1 - 1.5 * IQR)) | (data[numeric_columns] > (Q3 + 1.5 * IQR))).sum()
-      outliers
-
-![image](https://github.com/user-attachments/assets/097c742b-1970-43c2-87b4-9158a89f7ef0)
-![image](https://github.com/user-attachments/assets/ce815e39-52c1-4d03-97e4-5632764b8578)
-
+      
 ### membuat korelasi untuk kolom numerik
 
       columns_for_correlation = ['Age', 'Perceived_Effectiveness_of_VR', 'Impact_on_Creativity', 
